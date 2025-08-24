@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Bus</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-4">Thêm mới xe bus</h1>
+
+    <form th:action="@{/buses/add}" th:object="${bus}" method="post">
+        <div class="form-group">
+            <label for="licensePlate">Biển số</label>
+            <input type="text" class="form-control" id="licensePlate" th:field="*{licensePlate}" placeholder="Nhập biển số">
+            <small class="text-danger" th:if="${#fields.hasErrors('licensePlate')}" th:errors="*{licensePlate}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="capacity">Sức chứa</label>
+            <input type="number" class="form-control" id="capacity" th:field="*{capacity}" placeholder="Nhập sức chứa">
+            <small class="text-danger" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="seat">Loại ghế</label>
+            <select class="form-control" id="seat" th:field="*{seat}">
+                <option th:each="type : ${types}" th:value="${type}" th:text="${type}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Lưu</button>
+        <a th:href="@{/buses}" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus List</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-4">Danh sách xe bus</h1>
+
+    <a th:href="@{/buses/add}" class="btn btn-primary mb-3">+ Thêm mới Bus</a>
+
+    <table class="table table-bordered table-hover">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Biển số</th>
+            <th>Sức chứa</th>
+            <th>Loại ghế</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="bus : ${buses}">
+            <td th:text="${bus.id}"></td>
+            <td th:text="${bus.licensePlate}"></td>
+            <td th:text="${bus.capacity}"></td>
+            <td th:text="${bus.seat}"></td>
+            <td>
+                <!-- Nút sửa -->
+                <a th:href="@{'/buses/edit/' + ${bus.id}}" class="btn btn-sm btn-warning">Sửa</a>
+
+                <!-- Nút xóa -->
+                <form th:action="@{'/buses/delete/' + ${bus.id}}" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-danger"
+                            onclick="return confirm('Bạn có chắc chắn muốn xóa bus này không?')">
+                        Xóa
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>
